@@ -1,0 +1,2 @@
+Install the default ``.well-known/security.txt`` on existing sites if missing.
+@ale-rt
