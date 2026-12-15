@@ -463,4 +463,18 @@
 
   </gs:upgradeSteps>
 
+  <gs:upgradeSteps
+      profile="Products.CMFPlone:plone"
+      source="6027"
+      destination="6028"
+      >
+    <!-- Plone 6.0.17 -->
+
+    <gs:upgradeStep
+        title="Miscellaneous"
+        handler="..utils.null_upgrade_step"
+        />
+
+  </gs:upgradeSteps>
+
 </configure>
