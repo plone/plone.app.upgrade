@@ -8,6 +8,16 @@ Changelog
 
 .. towncrier release notes start
 
+3.3.4 (2026-12-15)
+------------------
+
+Internal:
+
+
+- Added upgrade to 6028, Plone 6.0.17.  [maurits]
+- Added upgrade to 6114, Plone 6.1.7.  [maurits]
+
+
 3.3.3 (2026-11-10)
 ------------------
 

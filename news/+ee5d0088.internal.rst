@@ -1,1 +1,0 @@
-Added upgrade to 6028, Plone 6.0.17.  [maurits]
