@@ -8,6 +8,17 @@ Changelog
 
 .. towncrier release notes start
 
+4.1.3 (2026-12-15)
+------------------
+
+Internal:
+
+
+- Added upgrade to 6207, Plone 6.2.4.  [maurits]
+- Update configuration files.
+  [plone devs]
+
+
 4.1.2 (2026-11-10)
 ------------------
 
