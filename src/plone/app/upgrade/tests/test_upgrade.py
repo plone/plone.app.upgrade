@@ -1,5 +1,6 @@
 from importlib.metadata import version
 from plone.app.upgrade.tests.base import MigrationTest
+from plone.app.upgrade.utils import loadMigrationProfile
 from plone.app.upgrade.utils import version_match
 from Products.CMFCore.utils import getToolByName
 from Products.CMFPlone.factory import _DEFAULT_PROFILE
@@ -73,6 +74,26 @@ class TestUpgrade(MigrationTest):
         # There are no more upgrade steps available
         upgrades = self.setup.listUpgrades(_DEFAULT_PROFILE)
         self.assertEqual(len(upgrades), 0)
+
+    def test_upgrade_contextless_indexes(self):
+        if int(self.setup.getVersionForProfile(_DEFAULT_PROFILE)) < 6300:
+            self.skipTest("Needs the upgrade steps for Plone 6.3")
+
+        catalog = getToolByName(self.portal, "portal_catalog")
+        if catalog.hasProperty("contextless_indexes"):
+            catalog.manage_delProperties(["contextless_indexes"])
+        catalog.manage_addProperty("contextless_indexes", ["my_index"], "lines")
+        indexes = catalog.indexes()
+
+        loadMigrationProfile(
+            self.setup, "profile-plone.app.upgrade.v63:to6300", steps=["catalog"]
+        )
+
+        # An index that somebody else has added is kept.
+        self.assertEqual(
+            catalog.getProperty("contextless_indexes"), ("my_index", "SearchableText")
+        )
+        self.assertEqual(catalog.indexes(), indexes)
 
     def test_upgrade_tinymce_menubar(self):
 

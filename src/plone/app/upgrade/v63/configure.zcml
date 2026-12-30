@@ -4,15 +4,18 @@
     i18n_domain="plone"
     >
 
+  <include file="profiles.zcml" />
+
   <gs:upgradeSteps
       profile="Products.CMFPlone:plone"
       source="6299"
       destination="6300"
       >
     <!-- Plone 6.3.0a1 -->
-    <gs:upgradeStep
-        title="Miscellaneous"
-        handler="..utils.null_upgrade_step"
+    <gs:upgradeDepends
+        title="Do not index SearchableText again for content below a moved folder."
+        import_profile="plone.app.upgrade.v63:to6300"
+        import_steps="catalog"
         />
   </gs:upgradeSteps>
 

@@ -22,6 +22,7 @@ class HiddenProducts:
             "plone.app.upgrade.v60",
             "plone.app.upgrade.v61",
             "plone.app.upgrade.v62",
+            "plone.app.upgrade.v63",
         ]
 
     def getNonInstallableProfiles(self):
