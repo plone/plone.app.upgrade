@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object name="portal_catalog">
+  <property name="contextless_indexes"
+            purge="False"
+            type="lines"
+  >
+    <element value="SearchableText" />
+  </property>
+</object>
